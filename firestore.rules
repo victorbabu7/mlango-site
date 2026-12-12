@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function shortText(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+
+    match /chats/{chatId} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == chatId);
+      allow create, update: if isAdmin() || (signedIn() && request.auth.uid == chatId
+        && request.resource.data.keys().hasOnly(['name', 'contact', 'lastText', 'lastFrom', 'updatedAt'])
+        && shortText(request.resource.data.name, 80)
+        && shortText(request.resource.data.contact, 120)
+        && shortText(request.resource.data.lastText, 1000)
+        && request.resource.data.lastFrom == 'visitor'
+        && request.resource.data.updatedAt == request.time);
+
+      match /messages/{messageId} {
+        allow read: if isAdmin() || (signedIn() && request.auth.uid == chatId);
+        allow create: if request.resource.data.keys().hasOnly(['from', 'text', 'at'])
+          && shortText(request.resource.data.text, 1000)
+          && request.resource.data.at == request.time
+          && ((isAdmin() && request.resource.data.from == 'admin')
+              || (signedIn() && request.auth.uid == chatId && request.resource.data.from == 'visitor'));
+      }
+    }
+    // Ajoutez votre compte ici depuis la console Firebase uniquement
+    match /admins/{userId} {
+      allow get: if signedIn() && request.auth.uid == userId;
+    }
+  }
+}

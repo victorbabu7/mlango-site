@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mlango | Messages</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#eef4ee;color:#163a34;padding:16px}
+input,textarea,button{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid #bcc9c1}
+button{background:#163a34;color:#fff;border:0;cursor:pointer;font-weight:700}
+#login{max-width:340px;margin:10vh auto;display:grid;gap:10px}
+#app{max-width:980px;margin:auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px}
+[hidden]{display:none!important}
+#list button{display:block;width:100%;text-align:left;background:#fff;color:#163a34;margin-bottom:8px;overflow-wrap:anywhere;font-weight:400}
+#list button[aria-current=true]{outline:3px solid #2c6e5c}
+#panel{background:#fff;border-radius:18px;padding:14px;min-width:0}
+#log{height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+#log p{margin:0;max-width:80%;padding:8px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef4ee}
+#log p.admin{align-self:flex-end;background:#163a34;color:#fff}
+#reply{display:flex;gap:8px;margin-top:10px}#reply textarea{flex:1;min-width:0}
+.bar{max-width:980px;margin:0 auto 12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){#app{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<form id="login">
+  <h1>Mlango : messages</h1>
+  <input id="email" type="email" placeholder="E-mail" autocomplete="username" required>
+  <input id="password" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+  <button>Se connecter</button>
+  <p id="error" role="alert"></p>
+</form>
+<div class="bar" id="bar" hidden><button id="notify" type="button">Activer les alertes</button><button id="logout" type="button">Déconnexion</button></div>
+<main id="app" hidden>
+  <div id="list"></div>
+  <div id="panel">
+    <h2 id="who">Choisissez une conversation</h2>
+    <div id="log"></div>
+    <form id="reply"><textarea id="text" rows="2" maxlength="1000" aria-label="Réponse" required></textarea><button>Répondre</button></form>
+  </div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/__/firebase/init.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
